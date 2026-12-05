@@ -25,6 +25,7 @@
         <div class="col-md-4">
           <a ng-show="checkUserPrompt($index)" ng-click="confirm(step)">click to confirm</a>
         <a ng-if="method.time>0 && method.step==$index">{{method.time | countdown}}</a>
+        <a href="" class="start-at" ng-if="method.step!=$index" ng-click="startAt($index)">start here</a>
         </div>
       </div>
     </div>

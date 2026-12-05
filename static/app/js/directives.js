@@ -236,6 +236,25 @@ angular.module('myApp.directives', [])
                     sockets.send(JSON.stringify(msg));
                 };
 
+                // The method runner resumes at method.step, but only waits
+                // are run at that step; any other command is treated as
+                // already done.  So non-wait commands are sent here first.
+                $scope.startAt = function(i) {
+                    var step = $scope.method.steps[i];
+                    if (!window.confirm("Start at step " + (i + 1) + ": " + step + "?")) {
+                        return;
+                    }
+                    if (i > 0 && step.indexOf("wait") == -1) {
+                        var cmd = {event: 'command', message: {type: 'command', body: step}};
+                        sockets.send(JSON.stringify(cmd));
+                    }
+                    var method = angular.copy($scope.method);
+                    method.step = i;
+                    method.time = 0;
+                    var msg = {event: 'method', message: {type: 'method', method: method}};
+                    sockets.send(JSON.stringify(msg));
+                };
+
                 $scope.confirm = function(step) {
                     var msg = {
                         event: 'update',
